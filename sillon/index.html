@@ -24,10 +24,15 @@ label{font-weight:600;display:grid;gap:5px}
 .home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
 .game{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.top h2{font-size:26px}
-.disc{width:100%;max-width:430px;display:block;margin:auto}
-.game .disc{max-width:330px}
-.turn{animation:r 2.4s linear infinite;transform-origin:200px 200px}@keyframes r{to{transform:rotate(360deg)}}
-#wheel{transform-origin:200px 200px;transition:transform 3.2s cubic-bezier(.12,.7,.12,1)}
+.ball{width:100%;max-width:460px;display:block;margin:auto}
+.game .ball{max-width:290px;transition:max-width .5s}.game.spinning .ball{max-width:400px}
+#room{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:none}.night #room{display:block}
+#lamps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+#lamps span{padding:5px 13px;border-radius:99px;font-weight:800;font-size:15px;color:var(--ink);opacity:.5}
+#lamps .lit{opacity:1}#lamps .won{box-shadow:0 0 0 3px #fff,0 0 26px 6px rgba(255,255,255,.45);transform:scale(1.12);transition:transform .25s}
+html:has(.night){background:#1c0f1f}.night{background:none;color:#fff}
+.night .card,.night button,.night .pill{color:var(--ink)}.night button.go{color:#fff;border-color:#fff}.night .pill:not([class*=" k"]):not(.fl){background:#fff}.night .fl{color:#fff}.night .res li.ok{color:#fff}
+.night .card .go{border-color:var(--ink)}.night .board{border:1px solid #6d4b69;background:rgba(18,10,18,.86)}
 .pill{display:inline-block;padding:5px 14px;border-radius:99px;font-weight:800;border:2px solid var(--ink)}
 .fl{background:var(--ink);color:#fff}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{padding:6px 14px}.chips button[aria-pressed=true]{background:var(--ink);color:#fff}fieldset{border:0;padding:0;margin:0}legend{font-weight:600;padding:0 0 5px}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 .k0{background:var(--c0)}.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}.k4{background:var(--c4)}
@@ -53,16 +58,16 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--ink)}
 #ver{margin-top:32px;text-align:center;font-size:14px}#ver a{color:inherit}
 #qr svg{width:170px;height:170px;display:block;background:#fff;border-radius:12px}
 .code{font:400 clamp(44px,9vw,72px)/1 "Dela Gothic One",Outfit,sans-serif;letter-spacing:.06em}
-@media(max-width:860px){.home,.game{grid-template-columns:minmax(0,1fr)}.home .disc{max-width:250px}.game .disc{max-width:150px}.top h2{display:none}.top .row{width:100%;justify-content:space-between}}
+@media(max-width:860px){.home,.game{grid-template-columns:minmax(0,1fr)}.home .ball{max-width:270px}.game .ball{max-width:150px}.game.spinning .ball{max-width:290px}#lamps{gap:6px}#lamps span{font-size:13px;padding:4px 10px}.top h2{display:none}.top .row{width:100%;justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><main>
-<section id="home" class="home"><div class="col"><h1>Sillon</h1><p>Écoutez, devinez, cochez. La première ligne ou colonne complète gagne.</p><div id="homeForm" class="col"></div></div><div id="discHome"></div></section>
+</style></head><body><canvas id="room" aria-hidden="true"></canvas><main>
+<section id="home" class="home"><div class="col"><h1>Sillon</h1><p>Écoutez, devinez, cochez. La première ligne ou colonne complète gagne.</p><div id="homeForm" class="col"></div></div><canvas id="ballHome" class="ball" width="480" height="480" role="img" aria-label="Boule à facettes"></canvas></section>
 <section id="game" hidden>
 <div class="top"><h2>Sillon</h2><div class="row"><span id="codeTop"></span><button data-a="mute" id="mute">Couper le son</button></div></div>
 <div id="msg" class="col"></div>
 <div id="lobby" class="game"></div>
-<div id="play" class="game"><div class="col"><div id="discPlay"></div><div id="stage" class="col card"></div><div id="wait"></div><div id="ctl" class="row"></div></div><div class="col"><div id="mine" class="boards"></div><div id="others" class="others"></div></div></div>
-</section><p id="ver"><a href="https://github.com/thibowl/tlancemot.github.io/releases" target="_blank" rel="noopener">Sillon v1.3.0</a></p></main>
+<div id="play" class="game"><div class="col"><div><canvas id="ballPlay" class="ball" width="480" height="480" aria-hidden="true"></canvas><div id="lamps" aria-hidden="true"></div></div><div id="stage" class="col card"></div><div id="wait"></div><div id="ctl" class="row"></div></div><div class="col"><div id="mine" class="boards"></div><div id="others" class="others"></div></div></div>
+</section><p id="ver"><a href="https://github.com/thibowl/tlancemot.github.io/releases" target="_blank" rel="noopener">Sillon v1.4.0</a></p></main>
 <audio id="au" loop playsinline></audio>
 <script>//---------------------------------------------------------------------
 //
@@ -2652,7 +2657,7 @@ const SONGS=`1961|Ben E. King|Stand by Me||d
 /* Pour utiliser son propre serveur PeerJS : window.SILLON_PEER={host,port,path,secure} */
 const PCFG=window.SILLON_PEER||{};
 const CATS=[['Décennie','De quelle décennie ?'],['Année','Quelle année ?'],['Artiste','Qui chante ?'],['Titre','Quel est le titre ?'],['2000','Avant 2000, ou après ?']];
-const VERSION='1.3.0';
+const VERSION='1.4.0';
 const TIME=30,TOLS=[0,1,3,5],NOW=new Date().getFullYear();
 const THEMES=[['p','Pop et variété'],['r','Rock'],['d','Disco, funk et soul'],['h','Rap et R’n’B'],['e','Électro et dance'],['c','Cinéma']],DECS=[1960,1970,1980,1990,2000,2010,2020];
 const tolTxt=t=>t?'à '+t+' an'+(t>1?'s':'')+' près':'année exacte';
@@ -2665,10 +2670,38 @@ let me;try{me=sessionStorage.getItem('sillon.me')||uid();sessionStorage.setItem(
 let S=null,H=null,host=false,peer=null,link=null,conns={},names=ls('names')||[''],msg='',wantCode='',gate='',deadline=0,muted=false,netOk=false,gone=false,blocked=false;
 const au=$('au');
 
-/* ---------- disque ---------- */
-const disc=(n,id)=>{const cs=n===4?[0,1,2,4]:[0,1,2,3,4],pt=(a,r)=>[200+r*Math.sin(a),200-r*Math.cos(a)].map(v=>v.toFixed(1)).join(' ');
- const w=cs.map((c,i)=>{const a=i*2*Math.PI/n,b=(i+1)*2*Math.PI/n,m=(i+.5)*360/n;return `<path d="M200 200L${pt(a,118)}A118 118 0 0 1 ${pt(b,118)}Z" fill="var(--c${c})" stroke="#17100f" stroke-width="3"/><text transform="rotate(${m} 200 200)" x="200" y="112" text-anchor="middle" font-size="19" font-weight="800" fill="#17100f">${CATS[c][0]}</text>`}).join('');
- return `<svg class="disc" viewBox="0 0 400 400" role="img" aria-label="Disque des catégories"><g class="${id?'spin':'turn'}"><circle cx="200" cy="200" r="196" fill="#17100f"/>${[186,176,166,156,146,136].map(r=>`<circle cx="200" cy="200" r="${r}" fill="none" stroke="#4b3a3c" stroke-width="1.5"/>`).join('')}<path d="M200 200L150 10A196 196 0 0 1 235 7ZM200 200L250 390A196 196 0 0 1 165 393Z" fill="#fff" opacity=".13"/></g><g ${id?'id="wheel"':''}>${w}</g><circle cx="200" cy="200" r="16" fill="#fff3f8" stroke="#17100f" stroke-width="4"/><path d="M200 96L182 48H218Z" fill="#fff" stroke="#17100f" stroke-width="4"/></svg>`};
+/* ---------- boule à facettes ---------- */
+const RGB=[[255,210,46],[255,138,61],[92,184,255],[95,224,160],[205,168,255]],CALM=matchMedia('(prefers-reduced-motion:reduce)'),LAND=3100;
+const mix=(a,b,f)=>[0,1,2].map(i=>a[i]+(b[i]-a[i])*f),css=(c,a)=>`rgba(${c.map(Math.round)},${a})`;
+const FAC=[];for(let i=0;i<15;i++){const h=Math.PI/15,p=-Math.PI/2+h*(i+.5),n=Math.max(5,Math.round(2*Math.PI*Math.cos(p)/h));for(let k=0;k<n;k++)FAC.push({p,h:h*.45,t:2*Math.PI*k/n,w:Math.PI/n*.9,r:Math.random(),c:Math.floor(Math.random()*5)})}
+/* f : 0 = toutes les couleurs, 1 = la couleur tirée */
+const drawBall=(c,ang,one,f)=>{const x=c.getContext('2d'),R=204,X=240,Y=268;x.clearRect(0,0,480,480);x.fillStyle='#d9d3dc';x.fillRect(X-2,0,4,60);x.fillStyle='#8d8494';x.fillRect(X-20,50,40,18);
+ x.beginPath();x.arc(X,Y,R,0,7);x.fillStyle='#120b14';x.fill();
+ for(const q of FAC){const t=q.t+ang,z=Math.cos(q.p)*Math.cos(t);if(z<.04)continue;const nx=Math.cos(q.p)*Math.sin(t),ny=Math.sin(q.p);
+  const li=Math.max(0,-.45*nx-.55*ny+.7*z),sp=Math.pow(Math.max(0,Math.sin(q.r*50+t*4+q.p*3)),10),b=Math.min(1,.16+.5*li*(.55+q.r*.6)+sp*.75);
+  const col=mix(mix([40,30,48],mix(RGB[q.c],one,f),Math.min(1,b*1.25)),[255,255,255],Math.min(.92,sp*.85+Math.max(0,b-.72)));
+  x.fillStyle=css(col,1);x.beginPath();for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){const pp=q.p+v*q.h,tt=t+u*q.w;x.lineTo(X+R*Math.cos(pp)*Math.sin(tt),Y+R*Math.sin(pp))}x.fill()}
+ const g=x.createRadialGradient(X-70,Y-85,20,X,Y,R);g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(10,0,15,.55)');x.fillStyle=g;x.beginPath();x.arc(X,Y,R,0,7);x.fill()};
+const SPOT=[...Array(130)].map((_,i)=>({a:Math.random()*Math.PI-Math.PI/2,o:Math.random()*Math.PI*2,s:.5+Math.random(),c:i%5}));
+const sprites={};const sprite=c=>{const k=c.map(v=>Math.round(v/12)*12);return sprites[k]||=(()=>{const e=document.createElement('canvas');e.width=e.height=64;const x=e.getContext('2d'),g=x.createRadialGradient(32,32,2,32,32,31);g.addColorStop(0,css(k,.95));g.addColorStop(.55,css(k,.6));g.addColorStop(1,css(k,0));x.fillStyle=g;x.fillRect(0,0,64,64);return e})()};
+const drawRoom=(ang,one,f)=>{const c=$('room'),W=innerWidth,Q=innerHeight;const w2=W>>1,q2=Q>>1;if(c.width!==w2||c.height!==q2){c.width=w2;c.height=q2}const x=c.getContext('2d');x.setTransform(.5,0,0,.5,0,0);const b=$('ballPlay').getBoundingClientRect(),X=b.left+b.width/2,Y=b.top+b.height*.56,L=Math.hypot(W,Q);x.clearRect(0,0,W,Q);x.globalCompositeOperation='lighter';
+ for(let i=0;i<10;i++){const a=ang*.6*(i%2?1:-.8)+i*Math.PI/5,w=.07+.03*(i%3),col=mix(RGB[i%5],one,f),g=x.createRadialGradient(X,Y,b.width*.3,X,Y,L*.75);g.addColorStop(0,css(col,.36));g.addColorStop(1,css(col,0));x.fillStyle=g;x.beginPath();x.moveTo(X,Y);x.lineTo(X+L*Math.cos(a-w),Y+L*Math.sin(a-w));x.lineTo(X+L*Math.cos(a+w),Y+L*Math.sin(a+w));x.fill()}
+ for(const p of SPOT){const t=p.o+ang*.5,z=Math.cos(t);if(z<.05)continue;const r=(16+20*p.s)*(1.5-z*.5);x.globalAlpha=Math.min(1,z*1.5)*.75;x.drawImage(sprite(mix(RGB[p.c],one,f)),X+Math.sin(t)*Math.cos(p.a)*W*.72-r,Y+Math.sin(p.a)*Q-r*.7,r*2,r*1.4)}
+ x.globalAlpha=1;x.globalCompositeOperation='source-over'};
+let bA=0,bT=0,spinR=0,spinAt=0,step=-1,fade=0;
+/* Le voyant saute d'une couleur à l'autre en ralentissant, et s'arrête sur la catégorie tirée.
+   Seuls les petits voyants clignotent, jamais tout l'écran (photosensibilité). */
+const frame=t=>{requestAnimationFrame(frame);if(t-bT<24)return;const dt=Math.min(.1,(t-bT)/1000);bT=t;const calm=CALM.matches;
+ if(!S){if(!calm||!$('ballHome')._d){bA+=dt*.5;drawBall($('ballHome'),bA,RGB[0],0);$('ballHome')._d=1}return}
+ if(S.phase==='lobby')return;
+ const L=cats(),n=L.length,at=L.indexOf(S.cat);if(S.phase==='spin'&&spinR!==S.round){spinR=S.round;spinAt=t;step=-1;fade=0;$('play').classList.add('spinning')}
+ const el=S.phase==='spin'?t-spinAt:LAND+1,u=Math.min(1,el/LAND),land=u>=1;let speed=S.phase==='win'?1.6:.45;
+ if(S.phase==='spin'){speed=.45+7*Math.pow(1-u,1.4);const N=n*5,k=calm?N:Math.floor(N*(1-Math.pow(1-u,2.3))+.0001);if(k!==step){step=k;const v=((at-(N-k))%n+n)%n;lamp(L[v],land||k===N);if(k===N)$('play').classList.remove('spinning');if(canSnd()&&!calm)k===N?[659,988,1319].forEach((q,i)=>note(q,i*.05,.5,.13)):note(520+v*70,0,.05,.05,'square')}}
+ else if(step!==-2||lampC!==S.cat){step=-2;lamp(S.cat,true)}
+ const goal=S.phase==='win'||(S.phase==='spin'&&step<n*5)?0:1;fade+=(goal-fade)*Math.min(1,dt*4);if(!calm)bA+=dt*speed;
+ drawBall($('ballPlay'),bA,RGB[S.cat],fade);drawRoom(bA,RGB[S.cat],fade)};
+let lampC=-1;
+const lamp=(c,on)=>{lampC=c;document.querySelectorAll('#lamps span').forEach(e=>{e.classList.toggle('lit',+e.dataset.c===c);e.classList.toggle('won',on&&+e.dataset.c===c)});const h=$('spinT');if(h&&on)h.textContent=CATS[c][0]+'\u00a0!'};
 const cats=()=>S.n===4?[0,1,2,4]:[0,1,2,3,4];
 
 /* ---------- comparaison des réponses ---------- */
@@ -2721,9 +2754,9 @@ const nextRound=async()=>{if(S.busy)return;
  catch{S.err='Impossible de joindre Deezer ou iTunes. Vérifie la connexion ou un bloqueur de publicité, puis réessaie.'}
  S.busy=0;if(!r)return sync();
  ls('used',H.used.slice(-400));H.song={...song,img:r.img};H.ans={};H.ms={};
- const cs=cats(),i=rnd(cs.length),n=cs.length,tgt=((360-(i+.5)*360/n+(Math.random()-.5)*(360/n)*.7)%360+360)%360;
- Object.assign(S,{round:S.round+1,phase:'spin',flash:S.fl&&Math.random()<S.fl/100?1:0,cat:cs[i],url:r.url,spin:(Math.floor(S.spin/360)+5)*360+tgt,answered:[],res:null,song:null,done:{}});sync();
- const rd=S.round;setTimeout(()=>{if(S&&S.round===rd&&S.phase==='spin'){S.phase='listen';sync()}},3500)};
+ const cs=cats(),i=rnd(cs.length);
+ Object.assign(S,{round:S.round+1,phase:'spin',flash:S.fl&&Math.random()<S.fl/100?1:0,cat:cs[i],url:r.url,answered:[],res:null,song:null,done:{}});sync();
+ const rd=S.round;setTimeout(()=>{if(S&&S.round===rd&&S.phase==='spin'){S.phase='listen';sync()}},4300)};
 const reveal=()=>{S.phase='reveal';S.song=H.song;S.res={};S.done={};for(const p of S.players){const a=H.ans[p.id]??null;S.res[p.id]={a,ok:good(S.cat,a,H.song,p.tol,S.sp),ms:H.ms?.[p.id]??99999}}sync()};
 const checkAll=()=>{if(S.phase==='listen'&&S.players.filter(p=>p.on).every(p=>S.answered.includes(p.id)))reveal();else sync()};
 const checkWin=()=>{if(units().some(owes))return false;const w=units().filter(won);if(!w.length)return false;S.phase='win';S.winners=w.map(p=>p.id);sync();return true};
@@ -2737,7 +2770,7 @@ const openHost=()=>{peer?.destroy();const p=peer=new Peer('sillon-jeu-'+S.code,P
  p.on('connection',c=>{let cid;c.on('data',m=>{if(m?.t==='hello'){cid=String(m.cid).slice(0,20);if(cid===me)return;const old=conns[cid];conns[cid]=c;if(old&&old!==c)old.close()}if(cid)act(cid,m)});c.on('close',()=>{if(cid&&conns[cid]===c){delete conns[cid];S.players.forEach(x=>{if(x.cid===cid)x.on=0});checkAll()}})});
  p.on('disconnected',()=>{netOk=false;render();setTimeout(()=>{if(peer===p&&!p.destroyed&&p.disconnected)p.reconnect()},2500)});
  p.on('error',e=>{if(['peer-unavailable','webrtc'].includes(e.type))return;netOk=false;msg='Le serveur de mise en relation ne répond pas. Vous pouvez déjà jouer sur cet appareil, je réessaie.';render();if(p.destroyed||e.type==='unavailable-id')setTimeout(()=>{if(peer===p)openHost()},4000)})};
-const create=()=>{host=true;const A='ABCDEFGHJKLMNPQRSTUVWXYZ';S={code:[0,0,0,0].map(()=>A[rnd(24)]).join(''),phase:'lobby',n:5,round:0,cat:0,url:'',spin:0,players:[],answered:[],res:null,song:null,winners:[],busy:0,err:'',v:VERSION,tol:3,sp:5,fl:0,flash:0,tm:0,done:{}};S.T=newT();H={song:null,ans:{},used:ls('used')||[],opts:ls('opts')||{mus:'all',list:''}};addNames(me,names);openHost();sync()};
+const create=()=>{host=true;const A='ABCDEFGHJKLMNPQRSTUVWXYZ';S={code:[0,0,0,0].map(()=>A[rnd(24)]).join(''),phase:'lobby',n:5,round:0,cat:0,url:'',players:[],answered:[],res:null,song:null,winners:[],busy:0,err:'',v:VERSION,tol:3,sp:5,fl:0,flash:0,tm:0,done:{}};S.T=newT();H={song:null,ans:{},used:ls('used')||[],opts:ls('opts')||{mus:'all',list:''}};addNames(me,names);openHost();sync()};
 const resume=()=>{const d=ls('save');host=true;S=d.S;H=d.H;S.busy=0;S.v=VERSION;S.done||={};S.T||=newT();S.tol??=3;S.sp??=5;S.fl??=0;S.players.forEach((p,i)=>{p.team??=i%2;p.tol??=S.tol});for(const p of S.players)if(p.cid===d.me)p.cid=me;else p.on=0;if(S.phase==='spin')S.phase='listen';openHost();sync()};
 const restart=()=>{regrid();Object.assign(S,{phase:'lobby',round:0,url:'',res:null,song:null,winners:[],answered:[],err:''});sync()};
 
@@ -2780,6 +2813,7 @@ const homeForm=()=>{const code=(location.hash.slice(1).match(/^[A-Z]{4}$/i)||[''
  <button class="${code?'':'go'}" data-a="create">Créer une partie</button>${r?`<button data-a="resume">Reprendre la partie ${esc(sv.S.code)}</button>`:''}<div id="hmsg"></div>`)};
 const url=()=>/^https?:/.test(location.protocol)?location.href.split('#')[0]+'#'+S.code:'';
 const render=()=>{const inG=!!S;$('home').hidden=inG;$('game').hidden=!inG;
+ document.body.classList.toggle('night',inG&&S.phase!=='lobby');
  if(!inG){homeForm();put($('hmsg'),msg?`<p class="err" role="status">${esc(msg)}</p>`:'');return}
  const lob=S.phase==='lobby';put($('msg'),[msg,S.err,!host&&S.v!==VERSION?`Cette page est en version ${VERSION}, la partie en version ${S.v||'plus ancienne'}. Rechargez la page des deux côtés.`:''].filter(Boolean).map(m=>`<p class="err" role="status">${esc(m)}</p>`).join('')+(blocked?'<button class="go" data-a="snd">Activer le son</button>':''));$('msg').style.marginBottom=$('msg').innerHTML?'14px':0;
  put($('codeTop'),lob?'':`<span class="pill">Code ${esc(S.code)}</span>`);$('mute').textContent=muted?'Remettre le son':'Couper le son';
@@ -2792,12 +2826,12 @@ const render=()=>{const inG=!!S;$('home').hidden=inG;$('game').hidden=!inG;
   <label>Tolérance sur l’année<select id="oA">${TOLS.map(t=>`<option value="${t}" ${S.tol===t?'selected':''}>${t?'À '+t+' an'+(t>1?'s':'')+' près':'Année exacte'}</option>`).join('')}</select></label><p>Pour équilibrer, touche « ± » à côté d’un prénom : chacun peut avoir sa tolérance.</p>
   <label>Orthographe<select id="oS">${[[0,'Stricte, sans faute'],[5,'Normale, petites fautes acceptées'],[3,'Souple, grosses fautes acceptées']].map(([v,t])=>`<option value="${v}" ${S.sp===v?'selected':''}>${t}</option>`).join('')}</select></label>
   <label>Manches éclair<select id="oF">${[[0,'Désactivées'],[20,'De temps en temps, 1 sur 5'],[50,'Souvent, 1 sur 2'],[100,'Toujours']].map(([v,t])=>`<option value="${v}" ${S.fl===v?'selected':''}>${t}</option>`).join('')}</select></label>${S.fl?'<p>La bonne réponse la plus rapide coche deux cases. À plusieurs sur un même appareil, les derniers ont déjà entendu l’extrait : c’est plus juste avec un appareil chacun.</p>':''}</div><button class="go" data-a="next" ${S.busy||bad<10||!S.players.length||S.tm&&units().length<2?'disabled':''}>${S.busy?'On cherche le premier disque…':'Lancer la partie'}</button>`:'<div class="card col"><h2>Tu es dans la partie</h2><p>La personne qui l’a créée va la lancer.</p></div>'}
-  <div class="card col"><h3>Comment on joue</h3><p>Le disque tourne et désigne une catégorie. Un extrait démarre et chacun répond en ${TIME} secondes. Bonne réponse : tu coches une case de cette couleur, où tu veux. Une ligne ou une colonne pleine, et c’est gagné.</p>${S.tm?'<p>En équipes, chacun répond, et il suffit d’une bonne réponse pour que l’équipe coche une case. N’importe quel équipier peut choisir la case.</p>':''}<p>À plusieurs sur le même appareil, vous répondez chacun votre tour en cachant l’écran.</p></div></div>`);return}
+  <div class="card col"><h3>Comment on joue</h3><p>La boule à facettes tourne et sa lumière désigne une catégorie. Un extrait démarre et chacun répond en ${TIME} secondes. Bonne réponse : tu coches une case de cette couleur, où tu veux. Une ligne ou une colonne pleine, et c’est gagné.</p>${S.tm?'<p>En équipes, chacun répond, et il suffit d’une bonne réponse pour que l’équipe coche une case. N’importe quel équipier peut choisir la case.</p>':''}<p>À plusieurs sur le même appareil, vous répondez chacun votre tour en cachant l’écran.</p></div></div>`);return}
  put($('lobby'),'');
- if($('discPlay')._n!==S.n){$('discPlay')._n=S.n;$('discPlay').innerHTML=disc(S.n,1)}
- $('wheel').style.transform=`rotate(${S.spin}deg)`;document.querySelector('.spin,#discPlay .turn').setAttribute('class',S.phase==='listen'||S.phase==='reveal'?'turn':'spin');
+ if($('lamps')._n!==S.n){$('lamps')._n=S.n;$('lamps').innerHTML=cats().map(c=>`<span class="k${c}" data-c="${c}">${CATS[c][0]}</span>`).join('');step=-1}
+ if(S.phase!=='spin')$('play').classList.remove('spinning');
  const mine=S.players.filter(p=>p.cid===me),c=CATS[S.cat],p=cur(),pill=`<div><span class="pill k${S.cat}">${c[0]}</span>${S.flash?' <span class="pill fl">Éclair</span>':''}</div>`;let h='',g='';
- if(S.phase==='spin')h=S.flash?'<h2>Manche éclair !</h2><p>La bonne réponse la plus rapide coche deux cases.</p>':'<h2>Le disque tourne…</h2>';
+ if(S.phase==='spin')h=S.flash?'<h2 id="spinT">La boule tourne…</h2><p>Manche éclair ! La bonne réponse la plus rapide coche deux cases.</p>':'<h2 id="spinT">La boule tourne…</h2>';
  else if(S.phase==='listen'){
   if(p){g=S.round+p.id;if(mine.length>1&&gate!==g)h=`${pill}<h2>À toi, ${esc(p.name)}</h2><p>Les autres, on ne regarde pas l’écran. Tu auras ${TIME} secondes${S.flash?', et ton chrono compte':''}.</p><button class="go" data-a="gate">Je suis prêt</button>`;
    else{if(gate!==g||!deadline){gate=g;deadline=Date.now()+TIME*1000}h=`${pill}<h2>${mine.length>1?esc(p.name)+', ':''}${mine.length>1?c[1][0].toLowerCase()+c[1].slice(1):c[1]}</h2>${S.cat===1?`<p>${p.tol?'Bonne réponse '+tolTxt(p.tol):'Il faut l’année exacte'}.</p>`:''}<div class="bar"><i id="tb"></i></div>${form(p)}`}}
@@ -2828,7 +2862,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&
 document.addEventListener('input',e=>{if(e.target.type==='range')$('yo').textContent=e.target.value});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;if(e.target.id==='in')A.ansin();else if(e.target.id==='code')A.join()});
 document.addEventListener('change',e=>{if(!host||!H)return;const t=e.target;if(t.id==='oN'){S.n=+t.value;regrid()}else if(t.id==='oT')S.tm=+t.value;else if(t.id==='oA'){S.tol=+t.value;S.players.forEach(p=>p.tol=S.tol)}else if(t.id==='oS')S.sp=+t.value;else if(t.id==='oF')S.fl=+t.value;else if(t.id==='oM')H.opts.mus=t.value;else if(t.id==='oL')H.opts.list=t.value;else return;ls('opts',H.opts);sync()});
-$('discHome').innerHTML=disc(5);render();
+render();requestAnimationFrame(frame);
 window.sillonTest={good,pool,get ac(){return ac},parse:()=>parse(SONGS),parseMine,get S(){return S},get H(){return H}};
 }
 </script></body></html>

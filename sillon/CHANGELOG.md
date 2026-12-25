@@ -2,6 +2,12 @@
 
 Numérotation [SemVer](https://semver.org/lang/fr/) : majeure = parties incompatibles, mineure = nouveauté, correctif = réparation.
 
+## 1.4.0 - 2026-12-25
+
+- Boule à facettes à la place du disque : la lumière baisse, les faisceaux balaient l'écran, puis tout prend la couleur du défi.
+- Voyants des catégories et effets sonores pendant le tirage.
+- Animations coupées si l'appareil demande moins de mouvement.
+
 ## 1.3.0 - 2026-12-25
 
 - Option manche éclair : la bonne réponse la plus rapide coche deux cases.
