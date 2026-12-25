@@ -1,0 +1,217 @@
+1961|Ben E. King|Stand by Me
+1964|The Animals|The House of the Rising Sun
+1965|The Rolling Stones|(I Can't Get No) Satisfaction
+1965|The Beatles|Help!
+1966|The Beach Boys|Good Vibrations
+1967|Aretha Franklin|Respect
+1967|The Doors|Light My Fire
+1968|The Beatles|Hey Jude
+1969|Creedence Clearwater Revival|Bad Moon Rising
+1970|Black Sabbath|Paranoid
+1971|John Lennon|Imagine
+1972|Stevie Wonder|Superstition
+1973|Bob Dylan|Knockin' on Heaven's Door
+1974|ABBA|Waterloo
+1974|Lynyrd Skynyrd|Sweet Home Alabama
+1975|Queen|Bohemian Rhapsody
+1976|ABBA|Dancing Queen
+1976|Eagles|Hotel California
+1977|Bee Gees|Stayin' Alive
+1977|Donna Summer|I Feel Love
+1977|Queen|We Will Rock You
+1978|Gloria Gaynor|I Will Survive
+1978|Village People|Y.M.C.A.
+1978|Earth, Wind & Fire|September
+1978|Boney M.|Rasputin
+1979|AC/DC|Highway to Hell
+1979|Pink Floyd|Another Brick in the Wall
+1979|The Clash|London Calling
+1979|Michael Jackson|Don't Stop 'Til You Get Enough
+1980|AC/DC|Back in Black
+1980|Queen|Another One Bites the Dust
+1981|Soft Cell|Tainted Love
+1982|Toto|Africa
+1982|Survivor|Eye of the Tiger
+1983|Eurythmics|Sweet Dreams (Are Made of This)
+1983|Cyndi Lauper|Girls Just Want to Have Fun
+1983|The Police|Every Breath You Take
+1983|David Bowie|Let's Dance
+1983|Bonnie Tyler|Total Eclipse of the Heart
+1984|Madonna|Like a Virgin
+1984|Wham!|Wake Me Up Before You Go-Go
+1984|Prince|Purple Rain
+1984|Bruce Springsteen|Born in the U.S.A.
+1984|Alphaville|Forever Young
+1984|Ray Parker Jr.|Ghostbusters
+1985|Tears for Fears|Everybody Wants to Rule the World
+1985|Dire Straits|Money for Nothing
+1986|Europe|The Final Countdown
+1986|Bon Jovi|Livin' on a Prayer
+1987|Michael Jackson|Bad
+1987|Guns N' Roses|Sweet Child O' Mine
+1987|Rick Astley|Never Gonna Give You Up
+1987|Whitney Houston|I Wanna Dance with Somebody
+1987|U2|With or Without You
+1989|Technotronic|Pump Up the Jam
+1990|MC Hammer|U Can't Touch This
+1990|Depeche Mode|Enjoy the Silence
+1991|Nirvana|Smells Like Teen Spirit
+1991|R.E.M.|Losing My Religion
+1991|Metallica|Enter Sandman
+1992|Whitney Houston|I Will Always Love You
+1992|Rage Against the Machine|Killing in the Name
+1992|Radiohead|Creep
+1993|Haddaway|What Is Love
+1993|Corona|The Rhythm of the Night
+1994|The Cranberries|Zombie
+1994|Green Day|Basket Case
+1995|Coolio|Gangsta's Paradise
+1995|Oasis|Wonderwall
+1996|Spice Girls|Wannabe
+1996|The Prodigy|Firestarter
+1997|Aqua|Barbie Girl
+1997|The Verve|Bitter Sweet Symphony
+1997|Daft Punk|Around the World
+1997|Natalie Imbruglia|Torn
+1997|Céline Dion|My Heart Will Go On
+1998|Cher|Believe
+1998|Britney Spears|...Baby One More Time
+1998|Stardust|Music Sounds Better with You
+1999|Backstreet Boys|I Want It That Way
+1999|Red Hot Chili Peppers|Californication
+1999|Lou Bega|Mambo No. 5
+1999|TLC|No Scrubs
+1999|Blink-182|All the Small Things
+2000|Eminem|The Real Slim Shady
+2000|Linkin Park|In the End
+2000|Daft Punk|One More Time
+2000|Coldplay|Yellow
+2000|Bon Jovi|It's My Life
+2001|Kylie Minogue|Can't Get You Out of My Head
+2001|Gorillaz|Clint Eastwood
+2002|Eminem|Lose Yourself
+2002|Las Ketchup|Aserejé
+2003|The White Stripes|Seven Nation Army
+2003|Beyoncé|Crazy in Love
+2003|OutKast|Hey Ya!
+2003|Evanescence|Bring Me to Life
+2003|The Killers|Mr. Brightside
+2004|Green Day|Boulevard of Broken Dreams
+2004|Usher|Yeah!
+2005|Gorillaz|Feel Good Inc.
+2006|Gnarls Barkley|Crazy
+2006|Amy Winehouse|Rehab
+2006|Shakira|Hips Don't Lie
+2007|Rihanna|Umbrella
+2008|Katy Perry|I Kissed a Girl
+2008|Lady Gaga|Poker Face
+2008|Coldplay|Viva la Vida
+2008|Beyoncé|Single Ladies (Put a Ring on It)
+2008|Kings of Leon|Sex on Fire
+2009|The Black Eyed Peas|I Gotta Feeling
+2009|Lady Gaga|Bad Romance
+2010|Adele|Rolling in the Deep
+2010|Shakira|Waka Waka (This Time for Africa)
+2011|LMFAO|Party Rock Anthem
+2011|Gotye|Somebody That I Used to Know
+2011|Avicii|Levels
+2012|PSY|Gangnam Style
+2012|Imagine Dragons|Radioactive
+2013|Daft Punk|Get Lucky
+2013|Avicii|Wake Me Up
+2013|Pharrell Williams|Happy
+2013|Arctic Monkeys|Do I Wanna Know?
+2014|Mark Ronson/Bruno Mars|Uptown Funk
+2014|Sia|Chandelier
+2014|Taylor Swift|Shake It Off
+2015|Adele|Hello
+2015|Major Lazer|Lean On
+2016|Rag'n'Bone Man|Human
+2016|Justin Timberlake|Can't Stop the Feeling!
+2017|Ed Sheeran|Shape of You
+2017|Luis Fonsi|Despacito
+2018|Lady Gaga/Bradley Cooper|Shallow
+2019|Billie Eilish|Bad Guy
+2019|The Weeknd|Blinding Lights
+2019|Tones and I|Dance Monkey
+2020|Dua Lipa|Levitating
+2021|Olivia Rodrigo|good 4 u
+2021|Ed Sheeran|Bad Habits
+2022|Harry Styles|As It Was
+2023|Miley Cyrus|Flowers
+2024|Sabrina Carpenter|Espresso
+2024|Billie Eilish|Birds of a Feather
+2024|ROSÉ/Bruno Mars|APT.
+2024|Benson Boone|Beautiful Things
+1960|Édith Piaf|Non, je ne regrette rien|f
+1962|Françoise Hardy|Tous les garçons et les filles|f
+1965|Charles Aznavour|La Bohème|f
+1965|France Gall|Poupée de cire, poupée de son|f
+1966|Jacques Dutronc|Et moi, et moi, et moi|f
+1967|Claude François|Comme d'habitude|f
+1968|Jacques Dutronc|Il est cinq heures, Paris s'éveille|f
+1969|Joe Dassin|Les Champs-Élysées|f
+1969|Johnny Hallyday|Que je t'aime|f
+1972|Michel Polnareff|On ira tous au paradis|f
+1972|Michel Fugain|Une belle histoire|f
+1973|Michel Sardou|La Maladie d'amour|f
+1975|Joe Dassin|L'Été indien|f
+1977|Claude François|Alexandrie Alexandra|f
+1977|Plastic Bertrand|Ça plane pour moi|f
+1977|Renaud|Laisse béton|f
+1978|Daniel Balavoine|Le Chanteur|f
+1979|Dalida|Laissez-moi danser|f
+1980|Alain Bashung|Gaby oh Gaby|f
+1981|Michel Sardou|Les Lacs du Connemara|f
+1981|France Gall|Résiste|f
+1982|Indochine|L'Aventurier|f
+1982|Jean-Jacques Goldman|Quand la musique est bonne|f
+1983|Axel Bauer|Cargo|f
+1984|Téléphone|Un autre monde|f
+1984|Les Rita Mitsouko|Marcia Baïla|f
+1984|Peter et Sloane|Besoin de rien, envie de toi|f
+1985|Jean-Jacques Goldman|Je te donne|f
+1985|Renaud|Mistral gagnant|f
+1986|Mylène Farmer|Libertine|f
+1986|Images|Les Démons de minuit|f
+1986|Desireless|Voyage voyage|f
+1987|France Gall|Ella, elle l'a|f
+1987|Vanessa Paradis|Joe le taxi|f
+1988|Début de soirée|Nuit de folie|f
+1988|Mylène Farmer|Pourvu qu'elles soient douces|f
+1990|MC Solaar|Bouge de là|f
+1991|Mylène Farmer|Désenchantée|f
+1995|Céline Dion|Pour que tu m'aimes encore|f
+1996|Noir Désir|L'Homme pressé|f
+1997|IAM|Petit frère|f
+1997|Louise Attaque|J't'emmène au vent|f
+1998|Manau|La Tribu de Dana|f
+1998|Suprême NTM|Ma Benz|f
+1998|Johnny Hallyday|Allumer le feu|f
+2000|Alizée|Moi... Lolita|f
+2001|Noir Désir|Le vent nous portera|f
+2002|Indochine|J'ai demandé à la lune|f
+2002|Renaud/Axelle Red|Manhattan-Kaboul|f
+2003|Kyo|Dernière danse|f
+2005|Raphael|Caravane|f
+2006|Diam's|La Boulette|f
+2007|Christophe Maé|On s'attache|f
+2009|Stromae|Alors on danse|f
+2010|Zaz|Je veux|f
+2010|Sexion d'Assaut|Désolé|f
+2013|Stromae|Papaoutai|f
+2013|Stromae|Formidable|f
+2013|Gims/Maître Gims|J'me tire|f
+2013|Indila|Dernière danse|f
+2014|Louane|Avenir|f
+2016|Vianney|Je m'en vais|f
+2017|Orelsan|Basique|f
+2018|Angèle|Balance ton quoi|f
+2018|Aya Nakamura|Djadja|f
+2018|Clara Luciani|La Grenade|f
+2018|Bigflo & Oli|Demain|f
+2020|13 Organisé/Jul/SCH|Bande organisée|f
+2021|Stromae|Santé|f
+2021|Clara Luciani|Le Reste|f
+2023|Zaho de Sagazan|La Symphonie des éclairs|f
+2024|Pierre Garnier|Ceux qu'on était|f

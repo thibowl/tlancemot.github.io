@@ -49,6 +49,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--ink)}
 .res{display:grid;gap:6px;padding:0;margin:0;list-style:none}.res li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;background:#fff;border-radius:10px;overflow-wrap:anywhere}
 .res li.ok{background:var(--ink);color:#fff}.res button{min-height:44px;padding:4px 12px;font-size:14px;color:var(--ink)}
 .song{display:flex;gap:16px;align-items:center}.song img{width:104px;height:104px;border-radius:10px;flex:none}.song b{font:400 44px/1 "Dela Gothic One",Outfit}
+#ver{margin-top:32px;text-align:center;font-size:14px}#ver a{color:inherit}
 #qr svg{width:170px;height:170px;display:block;background:#fff;border-radius:12px}
 .code{font:400 clamp(44px,9vw,72px)/1 "Dela Gothic One",Outfit,sans-serif;letter-spacing:.06em}
 @media(max-width:860px){.home,.game{grid-template-columns:minmax(0,1fr)}.home .disc{max-width:250px}.game .disc{max-width:150px}.top h2{display:none}.top .row{width:100%;justify-content:space-between}}
@@ -60,7 +61,7 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--ink)}
 <div id="msg" class="col"></div>
 <div id="lobby" class="game"></div>
 <div id="play" class="game"><div class="col"><div id="discPlay"></div><div id="stage" class="col card"></div><div id="wait"></div><div id="ctl" class="row"></div></div><div class="col"><div id="mine" class="boards"></div><div id="others" class="others"></div></div></div>
-</section></main>
+</section><p id="ver"><a href="https://github.com/thibowl/tlancemot.github.io/releases" target="_blank" rel="noopener">Sillon v1.2.0</a></p></main>
 <audio id="au" loop playsinline></audio>
 <script>//---------------------------------------------------------------------
 //
@@ -2590,6 +2591,7 @@ const SONGS=`1961|Ben E. King|Stand by Me
 /* Pour utiliser son propre serveur PeerJS : window.SILLON_PEER={host,port,path,secure} */
 const PCFG=window.SILLON_PEER||{};
 const CATS=[['Décennie','De quelle décennie ?'],['Année','Quelle année, à 3 ans près ?'],['Artiste','Qui chante ?'],['Titre','Quel est le titre ?'],['2000','Avant 2000, ou après ?']];
+const VERSION='1.2.0';
 const TIME=30,TOL=3,NOW=new Date().getFullYear();
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const put=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h}};
@@ -2667,8 +2669,8 @@ const openHost=()=>{peer?.destroy();const p=peer=new Peer('sillon-jeu-'+S.code,P
  p.on('connection',c=>{let cid;c.on('data',m=>{if(m?.t==='hello'){cid=String(m.cid).slice(0,20);if(cid===me)return;const old=conns[cid];conns[cid]=c;if(old&&old!==c)old.close()}if(cid)act(cid,m)});c.on('close',()=>{if(cid&&conns[cid]===c){delete conns[cid];S.players.forEach(x=>{if(x.cid===cid)x.on=0});checkAll()}})});
  p.on('disconnected',()=>{netOk=false;render();setTimeout(()=>{if(peer===p&&!p.destroyed&&p.disconnected)p.reconnect()},2500)});
  p.on('error',e=>{if(['peer-unavailable','webrtc'].includes(e.type))return;netOk=false;msg='Le serveur de mise en relation ne répond pas. Vous pouvez déjà jouer sur cet appareil, je réessaie.';render();if(p.destroyed||e.type==='unavailable-id')setTimeout(()=>{if(peer===p)openHost()},4000)})};
-const create=()=>{host=true;const A='ABCDEFGHJKLMNPQRSTUVWXYZ';S={code:[0,0,0,0].map(()=>A[rnd(24)]).join(''),phase:'lobby',n:5,round:0,cat:0,url:'',spin:0,players:[],answered:[],res:null,song:null,winners:[],busy:0,err:'',tm:0,done:{}};S.T=newT();H={song:null,ans:{},used:ls('used')||[],opts:ls('opts')||{mus:'all',list:''}};addNames(me,names);openHost();sync()};
-const resume=()=>{const d=ls('save');host=true;S=d.S;H=d.H;S.busy=0;S.done||={};S.T||=newT();S.players.forEach((p,i)=>p.team??=i%2);for(const p of S.players)if(p.cid===d.me)p.cid=me;else p.on=0;if(S.phase==='spin')S.phase='listen';openHost();sync()};
+const create=()=>{host=true;const A='ABCDEFGHJKLMNPQRSTUVWXYZ';S={code:[0,0,0,0].map(()=>A[rnd(24)]).join(''),phase:'lobby',n:5,round:0,cat:0,url:'',spin:0,players:[],answered:[],res:null,song:null,winners:[],busy:0,err:'',v:VERSION,tm:0,done:{}};S.T=newT();H={song:null,ans:{},used:ls('used')||[],opts:ls('opts')||{mus:'all',list:''}};addNames(me,names);openHost();sync()};
+const resume=()=>{const d=ls('save');host=true;S=d.S;H=d.H;S.busy=0;S.v=VERSION;S.done||={};S.T||=newT();S.players.forEach((p,i)=>p.team??=i%2);for(const p of S.players)if(p.cid===d.me)p.cid=me;else p.on=0;if(S.phase==='spin')S.phase='listen';openHost();sync()};
 const restart=()=>{regrid();Object.assign(S,{phase:'lobby',round:0,url:'',res:null,song:null,winners:[],answered:[],err:''});sync()};
 
 /* ---------- invité ---------- */
@@ -2702,7 +2704,7 @@ const homeForm=()=>{const code=(location.hash.slice(1).match(/^[A-Z]{4}$/i)||[''
 const url=()=>/^https?:/.test(location.protocol)?location.href.split('#')[0]+'#'+S.code:'';
 const render=()=>{const inG=!!S;$('home').hidden=inG;$('game').hidden=!inG;
  if(!inG){homeForm();put($('hmsg'),msg?`<p class="err" role="status">${esc(msg)}</p>`:'');return}
- const lob=S.phase==='lobby';put($('msg'),[msg,S.err].filter(Boolean).map(m=>`<p class="err" role="status">${esc(m)}</p>`).join('')+(blocked?'<button class="go" data-a="snd">Activer le son</button>':''));$('msg').style.marginBottom=$('msg').innerHTML?'14px':0;
+ const lob=S.phase==='lobby';put($('msg'),[msg,S.err,!host&&S.v!==VERSION?`Cette page est en version ${VERSION}, la partie en version ${S.v||'plus ancienne'}. Rechargez la page des deux côtés.`:''].filter(Boolean).map(m=>`<p class="err" role="status">${esc(m)}</p>`).join('')+(blocked?'<button class="go" data-a="snd">Activer le son</button>':''));$('msg').style.marginBottom=$('msg').innerHTML?'14px':0;
  put($('codeTop'),lob?'':`<span class="pill">Code ${esc(S.code)}</span>`);$('mute').textContent=muted?'Remettre le son':'Couper le son';
  $('lobby').hidden=!lob;$('play').hidden=lob;sound();
  if(lob){const u=url();let q='';if(u&&!/localhost|127\.0/.test(u)){const g=qrcode(0,'M');g.addData(u);g.make();q=g.createSvgTag({scalable:true,margin:2})}

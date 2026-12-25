@@ -1,0 +1,31 @@
+name: Release Sillon
+on:
+  push:
+    tags: ['sillon-v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier la version
+        run: test "sillon-v$(cat sillon/VERSION)" = "$GITHUB_REF_NAME"
+      - name: Vérifier que index.html correspond aux sources
+        run: |
+          cd sillon/src
+          npm ci
+          npm run build
+          git diff --exit-code -- ../index.html
+      - name: Créer la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(cat sillon/VERSION)
+          awk -v v="$V" '/^## /{p=($2==v);next} p' sillon/CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+          cp sillon/index.html Sillon.html
+          gh release create "$GITHUB_REF_NAME" Sillon.html --verify-tag --title "Sillon $V" --notes-file notes.md
