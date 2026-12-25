@@ -2,6 +2,11 @@
 
 Numérotation [SemVer](https://semver.org/lang/fr/) : majeure = parties incompatibles, mineure = nouveauté, correctif = réparation.
 
+## 1.5.0 - 2026-12-25
+
+- Jeu installable sur téléphone et ordinateur : icône, plein écran, bouton « Installer l'appli ».
+- L'écran du téléphone reste allumé pendant la partie.
+
 ## 1.4.2 - 2026-12-25
 
 - Relais supplémentaires sur le port 443, pour les réseaux qui bloquent les autres ports.

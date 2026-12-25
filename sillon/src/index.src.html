@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Sillon</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#ff9fc6"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sillon">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@400;600;800&display=swap">
 <style>
 :root{--bg:#ff9fc6;--ink:#17100f;--card:#fff3f8;--c0:#ffd22e;--c1:#ff8a3d;--c2:#5cb8ff;--c3:#5fe0a0;--c4:#cda8ff}
@@ -273,13 +275,24 @@ const form=p=>{const c=S.cat;if(c===0)return `<div class="opts">${[1960,1970,198
  if(c===4)return `<div class="opts"><button data-a="ans" data-v="0">Avant 2000</button><button data-a="ans" data-v="1">2000 ou après</button></div>`;
  if(c===1)return `<output class="y" id="yo">1995</output><div class="row" style="flex-wrap:nowrap"><button data-a="yr" data-d="-1" aria-label="Un an de moins">−</button><input type="range" id="in" min="1955" max="${NOW}" value="1995" aria-label="Année"><button data-a="yr" data-d="1" aria-label="Un an de plus">+</button></div><button class="go" data-a="ansin">Valider</button>`;
  return `<input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" placeholder="${c===2?'Nom de l’artiste ou du groupe':'Titre de la chanson'}" aria-label="Ta réponse"><button class="go" data-a="ansin">Valider</button>`};
+/* ---------- installation ---------- */
+let ask=null,howTo=false;
+const web=/^https?:$/.test(location.protocol),inApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1,DROID=/Android/.test(navigator.userAgent);
+const installUI=()=>!web||inApp?'':`<button data-a="install">Installer l’appli</button>${howTo?`<p class="card">${IOS?'Dans Safari, touche le bouton Partager, puis « Sur l’écran d’accueil ».':DROID?'Ouvre le menu ⋮ du navigateur, puis « Ajouter à l’écran d’accueil » ou « Installer l’application ».':'Dans Chrome ou Edge, clique sur l’icône d’installation à droite de la barre d’adresse. Sinon, ouvre le menu du navigateur et cherche « Installer ».'}</p>`:''}`;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+addEventListener('appinstalled',()=>{ask=null});
+if(web&&'serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
+/* L'écran reste allumé pendant la partie, sinon le téléphone se déconnecte */
+let wl=null;const awake=async()=>{const on=S&&S.phase!=='lobby'&&!document.hidden;try{if(on&&!wl){wl=await navigator.wakeLock?.request('screen')||null;wl?.addEventListener('release',()=>wl=null)}else if(!on&&wl)await wl.release()}catch{wl=null}};
+document.addEventListener('visibilitychange',awake);
 const homeForm=()=>{const code=(location.hash.slice(1).match(/^[A-Z]{4}$/i)||[''])[0].toUpperCase(),sv=ls('save'),r=sv&&Date.now()-sv.at<216e5&&sv.S.phase!=='win';
  put($('homeForm'),`<div class="card col"><h3>Qui joue sur cet appareil ?</h3>${names.map((n,i)=>`<div class="row" style="flex-wrap:nowrap"><input class="nm" data-i="${i}" value="${esc(n)}" maxlength="18" placeholder="Prénom" aria-label="Prénom ${i+1}">${names.length>1?`<button data-a="rmn" data-i="${i}" aria-label="Retirer ce joueur">✕</button>`:''}</div>`).join('')}${names.length<6?'<button data-a="addn">Ajouter un joueur sur cet appareil</button>':''}</div>
  <div class="card col"><h3>Rejoindre une partie</h3><div class="row" style="flex-wrap:nowrap"><input id="code" maxlength="4" value="${code}" placeholder="Code" autocapitalize="characters" autocomplete="off" aria-label="Code de la partie"><button data-a="join" class="${code?'go':''}">Rejoindre</button></div></div>
- <button class="${code?'':'go'}" data-a="create">Créer une partie</button>${r?`<button data-a="resume">Reprendre la partie ${esc(sv.S.code)}</button>`:''}<div id="hmsg"></div>`)};
+ <button class="${code?'':'go'}" data-a="create">Créer une partie</button>${r?`<button data-a="resume">Reprendre la partie ${esc(sv.S.code)}</button>`:''}<div id="hmsg"></div>${installUI()}`)};
 const url=()=>/^https?:/.test(location.protocol)?location.href.split('#')[0]+'#'+S.code:'';
 const render=()=>{const inG=!!S;$('home').hidden=inG;$('game').hidden=!inG;
- document.body.classList.toggle('night',inG&&S.phase!=='lobby');
+ const night=inG&&S.phase!=='lobby';if(night!==document.body.classList.contains('night')){document.body.classList.toggle('night',night);document.querySelector('meta[name=theme-color]').content=night?'#1c0f1f':'#ff9fc6';awake()}
  if(!inG){homeForm();put($('hmsg'),msg?`<p class="err" role="status">${esc(msg)}</p>`:'');return}
  const lob=S.phase==='lobby';put($('msg'),[msg,S.err,!host&&S.v!==VERSION?`Cette page est en version ${VERSION}, la partie en version ${S.v||'plus ancienne'}. Rechargez la page des deux côtés.`:''].filter(Boolean).map(m=>`<p class="err" role="status">${esc(m)}</p>`).join('')+(blocked?'<button class="go" data-a="snd">Activer le son</button>':''));$('msg').style.marginBottom=$('msg').innerHTML?'14px':0;
  put($('codeTop'),lob?'':`<span class="pill">Code ${esc(S.code)}</span>`);$('mute').textContent=muted?'Remettre le son':'Couper le son';
@@ -314,7 +327,7 @@ setInterval(()=>{const t=$('tb');if(!t||!deadline)return;const l=deadline-Date.n
 /* ---------- actions ---------- */
 const readNames=()=>{document.querySelectorAll('.nm').forEach(e=>names[+e.dataset.i]=e.value)};
 const ready=()=>{readNames();const n=[...new Set(names.map(x=>x.trim()).filter(Boolean))];if(!n.length){msg='Écris au moins un prénom.';render();return false}names=n;ls('names',names);msg='';unlock();return true};
-const A={addn(){readNames();names.push('');homeForm();[...document.querySelectorAll('.nm')].pop().focus()},rmn(d){readNames();names.splice(+d.i,1);homeForm()},
+const A={async install(){readNames();if(ask){const e=ask;ask=null;e.prompt();await e.userChoice.catch(()=>{});return}howTo=!howTo;homeForm();if(msg)render()},addn(){readNames();names.push('');homeForm();[...document.querySelectorAll('.nm')].pop().focus()},rmn(d){readNames();names.splice(+d.i,1);homeForm()},
  create(){if(ready())create()},resume(){if(ready())resume()},join(){const c=$('code').value.trim().toUpperCase();if(!/^[A-Z]{4}$/.test(c)){msg='Le code fait quatre lettres.';readNames();render();return}if(ready()){host=false;history.replaceState(null,'','#'+c);join(c)}},
  next(){nextRound()},skip(){reveal()},again(){restart()},gate(){const p=cur();if(p){gate=S.round+p.id;deadline=Date.now()+TIME*1000;render()}},
  ans(d){answer(d.v)},ansin(){answer($('in').value)},yr(d){$('in').value=+$('in').value+ +d.d;$('yo').textContent=$('in').value},

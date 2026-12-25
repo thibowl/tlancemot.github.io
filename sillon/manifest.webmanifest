@@ -1,0 +1,34 @@
+{
+  "id": "./",
+  "name": "Sillon, le bingo musical",
+  "short_name": "Sillon",
+  "description": "Écoutez, devinez, cochez : un bingo musical à jouer ensemble, sur place ou à distance.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ff9fc6",
+  "theme_color": "#ff9fc6",
+  "categories": [
+    "games",
+    "music"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
