@@ -2,6 +2,14 @@
 
 Numérotation [SemVer](https://semver.org/lang/fr/) : majeure = parties incompatibles, mineure = nouveauté, correctif = réparation.
 
+## 1.3.0 - 2026-12-25
+
+- Option manche éclair : la bonne réponse la plus rapide coche deux cases.
+- Choix des thèmes musicaux et des périodes.
+- Tolérance réglable sur l'année, pour tous ou joueur par joueur, et sur l'orthographe.
+- Fanfare, applaudissements et confettis au bingo.
+- 60 titres de plus (277 au total). Années recoupées avec des sources externes : « Cargo » corrigé en 1984.
+
 ## 1.2.0 - 2026-12-25
 
 - Numéro de version affiché en bas de page.
