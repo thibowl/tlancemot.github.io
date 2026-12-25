@@ -1,9 +1,14 @@
 name: Release Sillon
+# À chaque publication sur main : si la version de sillon/VERSION n'a pas encore
+# de release, vérifie le build puis crée le tag et la release.
 on:
   push:
-    tags: ['sillon-v*']
+    branches: [main]
+    paths: ['sillon/**', '.github/workflows/sillon-release.yml']
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency: sillon-release
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -12,20 +17,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Vérifier la version
-        run: test "sillon-v$(cat sillon/VERSION)" = "$GITHUB_REF_NAME"
       - name: Vérifier que index.html correspond aux sources
         run: |
           cd sillon/src
           npm ci
           npm run build
           git diff --exit-code -- ../index.html
-      - name: Créer la release
+      - name: Créer le tag et la release si la version est nouvelle
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(cat sillon/VERSION)
+          TAG="sillon-v$V"
+          echo "$V" | grep -Eqx '[0-9]+\.[0-9]+\.[0-9]+'
+          if gh release list --limit 200 --json tagName --jq '.[].tagName' | grep -Fqx "$TAG"; then
+            echo "::notice::$TAG existe déjà, rien à publier."
+            exit 0
+          fi
           awk -v v="$V" '/^## /{p=($2==v);next} p' sillon/CHANGELOG.md > notes.md
-          grep -q '[^[:space:]]' notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "::error::Section $V absente de CHANGELOG.md"; exit 1; }
           cp sillon/index.html Sillon.html
-          gh release create "$GITHUB_REF_NAME" Sillon.html --verify-tag --title "Sillon $V" --notes-file notes.md
+          gh release create "$TAG" Sillon.html --target "$GITHUB_SHA" --title "Sillon $V" --notes-file notes.md

@@ -8,10 +8,9 @@ Bingo musical multijoueur dans le navigateur : https://thibowl.github.io/tlancem
 
 1. Modifier `src/`, puis `VERSION` et `CHANGELOG.md` (une section `## X.Y.Z - date`).
 2. `cd src && npm ci && npm run build`
-3. Valider et pousser sur `main` : GitHub Pages met le jeu en ligne.
-4. `git tag -a sillon-vX.Y.Z -m "Sillon X.Y.Z" && git push origin sillon-vX.Y.Z`
+3. Valider et pousser sur `main`.
 
-Le tag lance `.github/workflows/sillon-release.yml`, qui vérifie la version et le build, puis crée la release avec le fichier jouable.
+GitHub Pages met alors le jeu en ligne, et `.github/workflows/sillon-release.yml` vérifie le build, puis crée le tag `sillon-vX.Y.Z` et la release avec le fichier jouable. Si la version a déjà sa release, il ne fait rien.
 
 ## Revenir en arrière
 
