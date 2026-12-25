@@ -2,6 +2,11 @@
 
 Numérotation [SemVer](https://semver.org/lang/fr/) : majeure = parties incompatibles, mineure = nouveauté, correctif = réparation.
 
+## 1.4.1 - 2026-12-25
+
+- Corrige le blocage sur « Connexion à la partie… » : un relais WebSocket chiffré prend la suite quand la liaison directe entre appareils échoue.
+- Messages plus précis en cas de problème, et reconnexion au retour sur la page.
+
 ## 1.4.0 - 2026-12-25
 
 - Boule à facettes à la place du disque : la lumière baisse, les faisceaux balaient l'écran, puis tout prend la couleur du défi.
