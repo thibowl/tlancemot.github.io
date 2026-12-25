@@ -2,6 +2,13 @@
   "name": "sillon",
   "private": true,
   "description": "Bibliothèques intégrées à la page de Sillon",
-  "scripts": { "build": "python3 build.py" },
-  "dependencies": { "peerjs": "1.5.4", "qrcode-generator": "1.4.4" }
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "dependencies": {
+    "@noble/curves": "2.0.1",
+    "esbuild": "0.25.0",
+    "peerjs": "1.5.4",
+    "qrcode-generator": "1.4.4"
+  }
 }

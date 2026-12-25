@@ -2,6 +2,11 @@
 
 Numérotation [SemVer](https://semver.org/lang/fr/) : majeure = parties incompatibles, mineure = nouveauté, correctif = réparation.
 
+## 1.4.2 - 2026-12-25
+
+- Relais supplémentaires sur le port 443, pour les réseaux qui bloquent les autres ports.
+- Corrige un faux message « Connexion perdue » en liaison directe seule.
+
 ## 1.4.1 - 2026-12-25
 
 - Corrige le blocage sur « Connexion à la partie… » : un relais WebSocket chiffré prend la suite quand la liaison directe entre appareils échoue.
