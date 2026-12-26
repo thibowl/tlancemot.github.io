@@ -16,10 +16,13 @@
 1968|The Beatles|Hey Jude||r
 1968|Simon & Garfunkel|Mrs. Robinson||pc|Le Lauréat/The Graduate
 1968|Steppenwolf|Born to Be Wild||rc|Easy Rider
+1968|Lalo Schifrin|Mission: Impossible||ps|Mission impossible
 1969|Creedence Clearwater Revival|Bad Moon Rising||r
 1969|B.J. Thomas|Raindrops Keep Fallin' on My Head||pc|Butch Cassidy et le Kid/Butch Cassidy/Butch Cassidy and the Sundance Kid
+1969|The Ventures|Hawaii Five-O||rs|Hawaï police d'État/Hawaii 5-0/Hawaii Five-0/Hawaii police d'etat
 1970|Black Sabbath|Paranoid||r
 1971|John Lennon|Imagine||r
+1971|The Who|Won't Get Fooled Again||rs|Les Experts : Miami/Les Experts/CSI Miami
 1972|Stevie Wonder|Superstition||d
 1973|Bob Dylan|Knockin' on Heaven's Door||r
 1973|Marvin Gaye|Let's Get It On||d
@@ -34,6 +37,7 @@
 1976|ABBA|Dancing Queen||d
 1976|Eagles|Hotel California||r
 1976|The Trammps|Disco Inferno||d
+1976|Pratt & McClain|Happy Days||ps|Happy Days/Les Jours heureux
 1977|Bee Gees|Stayin' Alive||dc|La Fièvre du samedi soir/Saturday Night Fever
 1977|Donna Summer|I Feel Love||d
 1977|Queen|We Will Rock You||r
@@ -45,6 +49,7 @@
 1978|John Travolta/Olivia Newton-John|You're the One That I Want||pc|Grease
 1978|Chic|Le Freak||d
 1978|The Police|Roxanne||r
+1978|The Who|Who Are You||rs|Les Experts/CSI/Les Experts Las Vegas
 1979|AC/DC|Highway to Hell||r
 1979|Pink Floyd|Another Brick in the Wall||r
 1979|The Clash|London Calling||r
@@ -59,12 +64,14 @@
 1980|Diana Ross|Upside Down||d
 1980|Lipps Inc.|Funkytown||d
 1980|Richard Sanderson|Reality||pc|La Boum
+1980|Irene Cara|Fame||dc|Fame
 1981|Soft Cell|Tainted Love||e
 1981|Rick James|Super Freak||d
 1981|Vangelis|Chariots of Fire||ec|Les Chariots de feu/Chariots of Fire
 1982|Toto|Africa||r
 1982|Survivor|Eye of the Tiger||rc|Rocky III/Rocky 3/Rocky/L'Œil du tigre/Rocky III l'oeil du tigre
 1982|Yazoo|Don't Go||e
+1982|Mike Post|Theme from Magnum P.I.||ps|Magnum/Magnum P.I.
 1983|Eurythmics|Sweet Dreams (Are Made of This)||e
 1983|Cyndi Lauper|Girls Just Want to Have Fun||p
 1983|The Police|Every Breath You Take||r
@@ -87,6 +94,8 @@
 1985|Simple Minds|Don't You (Forget About Me)||cr|Breakfast Club/The Breakfast Club
 1985|Duran Duran|A View to a Kill||pc|Dangereusement vôtre/A View to a Kill
 1985|Tina Turner|We Don't Need Another Hero||pc|Mad Max : Au-delà du dôme du tonnerre/Mad Max/Mad Max 3/Mad Max 3 au delà du dome du tonnerre/Au-delà du dôme du tonnerre
+1985|Jan Hammer|Miami Vice Theme||es|Deux flics à Miami/Miami Vice
+1985|Kate Bush|Running Up That Hill||ps|Stranger Things
 1986|Europe|The Final Countdown||r
 1986|Bon Jovi|Livin' on a Prayer||r
 1986|Kenny Loggins|Danger Zone||pc|Top Gun
@@ -98,10 +107,12 @@
 1987|Whitney Houston|I Wanna Dance with Somebody||p
 1987|U2|With or Without You||r
 1987|Bill Medley/Jennifer Warnes|(I've Had) The Time of My Life||pc|Dirty Dancing
+1987|Los Lobos|La Bamba||rc|La Bamba
 1988|Pixies|Where Is My Mind?||rc|Fight Club
 1988|Bobby McFerrin|Don't Worry, Be Happy||pc|Cocktail
 1988|The Beach Boys|Kokomo||pc|Cocktail
 1989|Technotronic|Pump Up the Jam||e
+1989|Danny Elfman|Main Title Theme||pa|Les Simpson/The Simpsons/Les Simpsons
 1990|MC Hammer|U Can't Touch This||h
 1990|Depeche Mode|Enjoy the Silence||e
 1990|Vanilla Ice|Ice Ice Baby||h
@@ -121,47 +132,59 @@
 1994|The Cranberries|Zombie||r
 1994|Green Day|Basket Case||r
 1994|Wet Wet Wet|Love Is All Around||pc|Quatre mariages et un enterrement/4 mariages et un enterrement/4 mariages et 1 enterrement
-1994|Elton John|Can You Feel the Love Tonight||pc|Le Roi lion/The Lion King
+1994|Elton John|Can You Feel the Love Tonight||pca|Le Roi lion/The Lion King
 1994|Warren G|Regulate||h
 1994|Seal|Kiss from a Rose||pc|Batman Forever/Batman
+1994|Nick Cave & The Bad Seeds/Nick Cave|Red Right Hand||rs|Peaky Blinders
 1995|Coolio|Gangsta's Paradise||hc|Esprits rebelles/Dangerous Minds
 1995|Oasis|Wonderwall||r
 1995|2Pac|California Love||h
 1995|Robert Miles|Children||e
 1995|Faithless|Insomnia||e
 1995|Tina Turner|GoldenEye||pc|GoldenEye
+1995|The Rembrandts|I'll Be There for You||ps|Friends
 1996|Spice Girls|Wannabe||p
 1996|The Prodigy|Firestarter||e
+1996|Mark Snow|The X-Files||es|X-Files/Aux frontières du réel/X-Files aux frontières du réel
+1996|Love Spit Love|How Soon Is Now?||rs|Charmed
 1997|Aqua|Barbie Girl||p
 1997|The Verve|Bitter Sweet Symphony||r
 1997|Daft Punk|Around the World||e
 1997|Natalie Imbruglia|Torn||p
 1997|Céline Dion|My Heart Will Go On||pc|Titanic
 1997|Will Smith|Men in Black||ch|Men in Black/MIB
+1997|Paula Cole|I Don't Want to Wait||ps|Dawson/Dawson's Creek
+1997|Alabama 3|Woke Up This Morning||es|Les Soprano/The Sopranos/Les Sopranos
 1998|Cher|Believe||p
 1998|Britney Spears|...Baby One More Time||p
 1998|Stardust|Music Sounds Better with You||e
 1998|Fatboy Slim|The Rockafeller Skank||e
 1998|Aerosmith|I Don't Want to Miss a Thing||rc|Armageddon
+1998|Massive Attack|Teardrop||es|Dr House/House/Docteur House
+1998|Vonda Shepard|Searchin' My Soul||ps|Ally McBeal
 1999|Backstreet Boys|I Want It That Way||p
 1999|Red Hot Chili Peppers|Californication||r
 1999|Lou Bega|Mambo No. 5||p
 1999|TLC|No Scrubs||h
 1999|Blink-182|All the Small Things||r
-1999|Phil Collins|You'll Be in My Heart||pc|Tarzan
-1999|Smash Mouth|All Star||rc|Shrek
+1999|Phil Collins|You'll Be in My Heart||pca|Tarzan
+1999|Smash Mouth|All Star||rca|Shrek
+1999|Jason Paige|Pokémon Theme||pa|Pokémon
 2000|Eminem|The Real Slim Shady||h
 2000|Linkin Park|In the End||r
 2000|Daft Punk|One More Time||e
 2000|Coldplay|Yellow||r
 2000|Bon Jovi|It's My Life||r
 2000|Modjo|Lady (Hear Me Tonight)||e
+2000|Lazlo Bane|Superman||rs|Scrubs
 2001|Kylie Minogue|Can't Get You Out of My Head||p
 2001|Gorillaz|Clint Eastwood||h
 2001|Christina Aguilera/Lil' Kim/Mya/Pink|Lady Marmalade||pc|Moulin Rouge
+2001|They Might Be Giants|Boss of Me||rs|Malcolm/Malcolm in the Middle
 2002|Eminem|Lose Yourself||hc|8 Mile
 2002|Las Ketchup|Aserejé||p
 2002|Nelly|Hot in Herre||h
+2002|Phantom Planet|California||rs|Newport Beach/The O.C./The OC
 2003|The White Stripes|Seven Nation Army||r
 2003|Beyoncé|Crazy in Love||h
 2003|OutKast|Hey Ya!||h
@@ -169,6 +192,7 @@
 2003|The Killers|Mr. Brightside||r
 2003|50 Cent|In da Club||h
 2003|Sean Paul|Get Busy||h
+2003|Gavin DeGraw|I Don't Want to Be||ps|Les Frères Scott/One Tree Hill
 2004|Green Day|Boulevard of Broken Dreams||r
 2004|Usher|Yeah!||h
 2004|Eric Prydz|Call on Me||e
@@ -181,6 +205,7 @@
 2006|Amy Winehouse|Rehab||d
 2006|Shakira|Hips Don't Lie||p
 2007|Rihanna|Umbrella||h
+2007|Barenaked Ladies|Big Bang Theory Theme||rs|The Big Bang Theory/Big Bang Theory
 2008|Katy Perry|I Kissed a Girl||p
 2008|Lady Gaga|Poker Face||p
 2008|Coldplay|Viva la Vida||r
@@ -196,16 +221,18 @@
 2011|Gotye|Somebody That I Used to Know||p
 2011|Avicii|Levels||e
 2011|David Guetta|Titanium||e
+2011|Lady Gaga|Bloody Mary||ps|Mercredi/Wednesday
+2011|Ramin Djawadi|Main Title||ps|Game of Thrones/Le Trône de fer
 2012|PSY|Gangnam Style||p
 2012|Imagine Dragons|Radioactive||r
 2012|Adele|Skyfall||pc|Skyfall
 2012|Macklemore & Ryan Lewis|Thrift Shop||h
 2013|Daft Punk|Get Lucky||e
 2013|Avicii|Wake Me Up||e
-2013|Pharrell Williams|Happy||pc|Moi, moche et méchant 2/Moi, moche et méchant/Despicable Me
+2013|Pharrell Williams|Happy||pca|Moi, moche et méchant 2/Moi, moche et méchant/Despicable Me
 2013|Arctic Monkeys|Do I Wanna Know?||r
 2013|Martin Garrix|Animals||e
-2013|Idina Menzel|Let It Go||pc|La Reine des neiges/Frozen
+2013|Idina Menzel|Let It Go||pca|La Reine des neiges/Frozen
 2014|Mark Ronson/Bruno Mars|Uptown Funk||d
 2014|Sia|Chandelier||p
 2014|Taylor Swift|Shake It Off||p
@@ -216,10 +243,12 @@
 2015|Wiz Khalifa/Charlie Puth|See You Again||hc|Fast & Furious 7/Fast & Furious/Fast and Furious 7
 2015|Ellie Goulding|Love Me Like You Do||pc|Cinquante nuances de Grey/50 nuances de Grey/Fifty Shades of Grey
 2016|Rag'n'Bone Man|Human||p
-2016|Justin Timberlake|Can't Stop the Feeling!||pc|Les Trolls/Trolls
+2016|Justin Timberlake|Can't Stop the Feeling!||pca|Les Trolls/Trolls
+2016|Auli'i Cravalho|How Far I'll Go||pca|Vaiana/Moana/Vaiana la légende du bout du monde
 2017|Ed Sheeran|Shape of You||p
 2017|Luis Fonsi|Despacito||p
 2017|Kendrick Lamar|HUMBLE.||h
+2017|Cecilia Krull|My Life Is Going On||ps|La Casa de papel/Money Heist
 2018|Lady Gaga/Bradley Cooper|Shallow||pc|A Star Is Born
 2018|Drake|God's Plan||h
 2019|Billie Eilish|Bad Guy||p
@@ -229,6 +258,8 @@
 2020|Billie Eilish|No Time to Die||pc|Mourir peut attendre/No Time to Die
 2021|Olivia Rodrigo|good 4 u||p
 2021|Ed Sheeran|Bad Habits||p
+2021|Carolina Gaitán|We Don't Talk About Bruno||pca|Encanto
+2021|Imagine Dragons|Enemy||ra|Arcane
 2022|Harry Styles|As It Was||p
 2023|Miley Cyrus|Flowers||p
 2023|Dua Lipa|Dance the Night||pc|Barbie
@@ -237,6 +268,7 @@
 2024|Billie Eilish|Birds of a Feather||p
 2024|ROSÉ/Bruno Mars|APT.||p
 2024|Benson Boone|Beautiful Things||p
+2025|HUNTR/X|Golden||pca|KPop Demon Hunters
 1960|Édith Piaf|Non, je ne regrette rien|f|p
 1962|Françoise Hardy|Tous les garçons et les filles|f|p
 1965|Charles Aznavour|La Bohème|f|p
@@ -254,27 +286,50 @@
 1977|Plastic Bertrand|Ça plane pour moi|f|r
 1977|Renaud|Laisse béton|f|p
 1978|Daniel Balavoine|Le Chanteur|f|p
+1978|Lionel Leroy|Starsky et Hutch|f|ps|Starsky et Hutch
+1978|Noam|Goldorak|f|pa|Goldorak
 1979|Dalida|Laissez-moi danser|f|d
 1980|Alain Bashung|Gaby oh Gaby|f|r
+1980|Éric Charden|Albator, le corsaire de l'espace|f|pa|Albator
 1981|Michel Sardou|Les Lacs du Connemara|f|p
 1981|France Gall|Résiste|f|p
+1981|Lionel Leroy|Ulysse 31|f|pa|Ulysse 31
+1981|Richard Simon|Capitaine Flam|f|pa|Capitaine Flam
 1982|Indochine|L'Aventurier|f|r
 1982|Jean-Jacques Goldman|Quand la musique est bonne|f|p
+1982|Elfie|Tom Sawyer c'est l'Amérique|f|pa|Tom Sawyer
+1983|Le Groupe Apollo/Groupe Apollo|Les Cités d'or|f|pa|Les Mystérieuses Cités d'or/Les Cités d'or
+1983|Jacques Cardona|Inspecteur Gadget|f|pa|Inspecteur Gadget
 1984|Axel Bauer|Cargo|f|r
 1984|Téléphone|Un autre monde|f|r
 1984|Les Rita Mitsouko|Marcia Baïla|f|p
 1984|Peter et Sloane|Besoin de rien, envie de toi|f|p
 1985|Jean-Jacques Goldman|Je te donne|f|p
 1985|Renaud|Mistral gagnant|f|p
+1985|Olivier Constantin|Cobra|f|pa|Cobra
 1986|Mylène Farmer|Libertine|f|p
 1986|Images|Les Démons de minuit|f|p
 1986|Desireless|Voyage voyage|f|e
+1986|Isabelle Guiard/Isabelle Guillard|Signé Cat's Eyes|f|pa|Cat's Eyes/Signé Cat's Eyes
 1987|France Gall|Ella, elle l'a|f|p
 1987|Vanessa Paradis|Joe le taxi|f|p
+1987|Bernard Minet|Bioman|f|ps|Bioman
+1987|Claude Lombard|Princesse Sarah|f|pa|Princesse Sarah
+1987|Michel Legrand/Sandra Kim|Hymne à la vie|f|pa|Il était une fois... la vie/Il était une fois la vie
 1988|Début de soirée|Nuit de folie|f|p
 1988|Mylène Farmer|Pourvu qu'elles soient douces|f|p
+1988|Ariane|Dragon Ball|f|pa|Dragon Ball
+1988|Bernard Minet|Les Chevaliers du Zodiaque|f|pa|Les Chevaliers du Zodiaque/Saint Seiya
+1989|Bernard Minet|Juliette je t'aime|f|pa|Juliette je t'aime/Maison Ikkoku
+1989|Peter Lorne|Denver le dernier dinosaure|f|pa|Denver le dernier dinosaure/Denver
 1990|MC Solaar|Bouge de là|f|h
+1990|Jean-Paul Césari|Nicky Larson|f|pa|Nicky Larson/City Hunter
+1990|Ariane|Dragon Ball Z|f|pa|Dragon Ball Z/Dragon Ball
+1990|Henri Salvador|Sous l'océan|f|pca|La Petite Sirène
 1991|Mylène Farmer|Désenchantée|f|p
+1992|Hélène|Pour l'amour d'un garçon|f|ps|Hélène et les garçons
+1993|Bernard Minet|Sailor Moon|f|pa|Sailor Moon
+1993|Karine Costa/Paolo Domingo|Ce rêve bleu|f|pca|Aladdin
 1995|Céline Dion|Pour que tu m'aimes encore|f|p
 1996|Noir Désir|L'Homme pressé|f|r
 1997|IAM|Petit frère|f|h
@@ -297,6 +352,7 @@
 2013|Stromae|Formidable|f|p
 2013|Gims/Maître Gims|J'me tire|f|h
 2013|Indila|Dernière danse|f|p
+2013|Anaïs Delva|Libérée, délivrée|f|pca|La Reine des neiges/Frozen
 2014|Louane|Avenir|f|p
 2016|Vianney|Je m'en vais|f|p
 2017|Orelsan|Basique|f|h

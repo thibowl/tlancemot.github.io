@@ -2,6 +2,12 @@
 
 Numérotation [SemVer](https://semver.org/lang/fr/) : majeure = parties incompatibles, mineure = nouveauté, correctif = réparation.
 
+## 1.7.0 - 2026-12-26
+
+- Deux nouveaux thèmes : Séries et Dessins animés, à côté des Films. La catégorie devient « Film », « Série », « Animé » ou « Écran » selon les thèmes choisis.
+- 56 titres de plus (367 au total), dont les génériques français grand public : Nicky Larson, Dragon Ball, Goldorak, Ulysse 31, Hélène et les garçons...
+- Le nom de la série ou du dessin animé est accepté comme titre d'un générique.
+
 ## 1.6.0 - 2026-12-26
 
 - Nouvelle catégorie « Film » avec le thème Cinéma : trouver de quel film vient la chanson. Elle remplace « 2000 », le titre et l'artiste restent.
