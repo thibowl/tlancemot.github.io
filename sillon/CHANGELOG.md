@@ -2,6 +2,11 @@
 
 Numérotation [SemVer](https://semver.org/lang/fr/) : majeure = parties incompatibles, mineure = nouveauté, correctif = réparation.
 
+## 1.6.0 - 2026-12-26
+
+- Nouvelle catégorie « Film » avec le thème Cinéma : trouver de quel film vient la chanson. Elle remplace « 2000 », le titre et l'artiste restent.
+- 34 chansons de films de plus (58 au total, 311 titres en tout). Titres de films acceptés en français ou en version originale.
+
 ## 1.5.0 - 2026-12-25
 
 - Jeu installable sur téléphone et ordinateur : icône, plein écran, bouton « Installer l'appli ».

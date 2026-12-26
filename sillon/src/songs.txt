@@ -1,35 +1,48 @@
 1961|Ben E. King|Stand by Me||d
 1964|The Animals|The House of the Rising Sun||r
 1964|The Temptations|My Girl||d
+1964|Roy Orbison|Oh, Pretty Woman||pc|Pretty Woman
+1964|Chuck Berry|You Never Can Tell||rc|Pulp Fiction
+1964|Shirley Bassey|Goldfinger||pc|Goldfinger
 1965|The Rolling Stones|(I Can't Get No) Satisfaction||r
 1965|The Beatles|Help!||r
 1965|James Brown|I Got You (I Feel Good)||d
+1965|The Righteous Brothers|Unchained Melody||dc|Ghost
 1966|The Beach Boys|Good Vibrations||r
 1966|The Supremes|You Can't Hurry Love||d
 1967|Aretha Franklin|Respect||d
 1967|The Doors|Light My Fire||r
+1967|Louis Armstrong|What a Wonderful World||dc|Good Morning, Vietnam
 1968|The Beatles|Hey Jude||r
+1968|Simon & Garfunkel|Mrs. Robinson||pc|Le Lauréat/The Graduate
+1968|Steppenwolf|Born to Be Wild||rc|Easy Rider
 1969|Creedence Clearwater Revival|Bad Moon Rising||r
+1969|B.J. Thomas|Raindrops Keep Fallin' on My Head||pc|Butch Cassidy et le Kid/Butch Cassidy/Butch Cassidy and the Sundance Kid
 1970|Black Sabbath|Paranoid||r
 1971|John Lennon|Imagine||r
 1972|Stevie Wonder|Superstition||d
 1973|Bob Dylan|Knockin' on Heaven's Door||r
 1973|Marvin Gaye|Let's Get It On||d
+1973|Stealers Wheel|Stuck in the Middle with You||rc|Reservoir Dogs
+1973|Paul McCartney/Wings|Live and Let Die||rc|Vivre et laisser mourir/Live and Let Die
 1974|ABBA|Waterloo||d
 1974|Lynyrd Skynyrd|Sweet Home Alabama||r
 1974|Barry White|You're the First, the Last, My Everything||d
+1974|Blue Swede|Hooked on a Feeling||pc|Les Gardiens de la Galaxie/Guardians of the Galaxy
+1974|Redbone|Come and Get Your Love||dc|Les Gardiens de la Galaxie/Guardians of the Galaxy
 1975|Queen|Bohemian Rhapsody||r
 1976|ABBA|Dancing Queen||d
 1976|Eagles|Hotel California||r
 1976|The Trammps|Disco Inferno||d
-1977|Bee Gees|Stayin' Alive||dc
+1977|Bee Gees|Stayin' Alive||dc|La Fièvre du samedi soir/Saturday Night Fever
 1977|Donna Summer|I Feel Love||d
 1977|Queen|We Will Rock You||r
+1977|Iggy Pop|Lust for Life||rc|Trainspotting
 1978|Gloria Gaynor|I Will Survive||d
 1978|Village People|Y.M.C.A.||d
 1978|Earth, Wind & Fire|September||d
 1978|Boney M.|Rasputin||d
-1978|John Travolta/Olivia Newton-John|You're the One That I Want||pc
+1978|John Travolta/Olivia Newton-John|You're the One That I Want||pc|Grease
 1978|Chic|Le Freak||d
 1978|The Police|Roxanne||r
 1979|AC/DC|Highway to Hell||r
@@ -45,40 +58,49 @@
 1980|Kool & The Gang|Celebration||d
 1980|Diana Ross|Upside Down||d
 1980|Lipps Inc.|Funkytown||d
+1980|Richard Sanderson|Reality||pc|La Boum
 1981|Soft Cell|Tainted Love||e
 1981|Rick James|Super Freak||d
+1981|Vangelis|Chariots of Fire||ec|Les Chariots de feu/Chariots of Fire
 1982|Toto|Africa||r
-1982|Survivor|Eye of the Tiger||rc
+1982|Survivor|Eye of the Tiger||rc|Rocky III/Rocky 3/Rocky/L'Œil du tigre/Rocky III l'oeil du tigre
 1982|Yazoo|Don't Go||e
 1983|Eurythmics|Sweet Dreams (Are Made of This)||e
 1983|Cyndi Lauper|Girls Just Want to Have Fun||p
 1983|The Police|Every Breath You Take||r
 1983|David Bowie|Let's Dance||r
 1983|Bonnie Tyler|Total Eclipse of the Heart||r
-1983|Irene Cara|Flashdance... What a Feeling||pc
+1983|Irene Cara|Flashdance... What a Feeling||pc|Flashdance
 1983|Lionel Richie|All Night Long (All Night)||d
 1984|Madonna|Like a Virgin||p
 1984|Wham!|Wake Me Up Before You Go-Go||p
 1984|Prince|Purple Rain||r
 1984|Bruce Springsteen|Born in the U.S.A.||r
 1984|Alphaville|Forever Young||e
-1984|Ray Parker Jr.|Ghostbusters||pc
-1984|Kenny Loggins|Footloose||pc
+1984|Ray Parker Jr.|Ghostbusters||pc|SOS Fantômes/Ghostbusters
+1984|Kenny Loggins|Footloose||pc|Footloose
+1984|Harold Faltermeyer|Axel F||ec|Le Flic de Beverly Hills/Beverly Hills Cop
+1984|Phil Collins|Against All Odds (Take a Look at Me Now)||pc|Contre toute attente/Against All Odds
 1985|Tears for Fears|Everybody Wants to Rule the World||r
 1985|Dire Straits|Money for Nothing||r
-1985|Huey Lewis and the News|The Power of Love||pc
-1985|Simple Minds|Don't You (Forget About Me)||cr
+1985|Huey Lewis and the News|The Power of Love||pc|Retour vers le futur/Back to the Future
+1985|Simple Minds|Don't You (Forget About Me)||cr|Breakfast Club/The Breakfast Club
+1985|Duran Duran|A View to a Kill||pc|Dangereusement vôtre/A View to a Kill
+1985|Tina Turner|We Don't Need Another Hero||pc|Mad Max : Au-delà du dôme du tonnerre/Mad Max/Mad Max 3/Mad Max 3 au delà du dome du tonnerre/Au-delà du dôme du tonnerre
 1986|Europe|The Final Countdown||r
 1986|Bon Jovi|Livin' on a Prayer||r
-1986|Kenny Loggins|Danger Zone||pc
-1986|Berlin|Take My Breath Away||pc
+1986|Kenny Loggins|Danger Zone||pc|Top Gun
+1986|Berlin|Take My Breath Away||pc|Top Gun
 1986|Run-DMC|Walk This Way||h
 1987|Michael Jackson|Bad||p
 1987|Guns N' Roses|Sweet Child O' Mine||r
 1987|Rick Astley|Never Gonna Give You Up||p
 1987|Whitney Houston|I Wanna Dance with Somebody||p
 1987|U2|With or Without You||r
-1987|Bill Medley/Jennifer Warnes|(I've Had) The Time of My Life||pc
+1987|Bill Medley/Jennifer Warnes|(I've Had) The Time of My Life||pc|Dirty Dancing
+1988|Pixies|Where Is My Mind?||rc|Fight Club
+1988|Bobby McFerrin|Don't Worry, Be Happy||pc|Cocktail
+1988|The Beach Boys|Kokomo||pc|Cocktail
 1989|Technotronic|Pump Up the Jam||e
 1990|MC Hammer|U Can't Touch This||h
 1990|Depeche Mode|Enjoy the Silence||e
@@ -86,9 +108,9 @@
 1991|Nirvana|Smells Like Teen Spirit||r
 1991|R.E.M.|Losing My Religion||r
 1991|Metallica|Enter Sandman||r
-1991|Bryan Adams|(Everything I Do) I Do It for You||pc
+1991|Bryan Adams|(Everything I Do) I Do It for You||pc|Robin des Bois, prince des voleurs/Robin des Bois/Robin Hood
 1991|Crystal Waters|Gypsy Woman||e
-1992|Whitney Houston|I Will Always Love You||pc
+1992|Whitney Houston|I Will Always Love You||pc|Bodyguard/The Bodyguard
 1992|Rage Against the Machine|Killing in the Name||r
 1992|Radiohead|Creep||r
 1992|House of Pain|Jump Around||h
@@ -98,31 +120,36 @@
 1993|2 Unlimited|No Limit||e
 1994|The Cranberries|Zombie||r
 1994|Green Day|Basket Case||r
-1994|Wet Wet Wet|Love Is All Around||pc
-1994|Elton John|Can You Feel the Love Tonight||pc
+1994|Wet Wet Wet|Love Is All Around||pc|Quatre mariages et un enterrement/4 mariages et un enterrement/4 mariages et 1 enterrement
+1994|Elton John|Can You Feel the Love Tonight||pc|Le Roi lion/The Lion King
 1994|Warren G|Regulate||h
-1995|Coolio|Gangsta's Paradise||hc
+1994|Seal|Kiss from a Rose||pc|Batman Forever/Batman
+1995|Coolio|Gangsta's Paradise||hc|Esprits rebelles/Dangerous Minds
 1995|Oasis|Wonderwall||r
 1995|2Pac|California Love||h
 1995|Robert Miles|Children||e
 1995|Faithless|Insomnia||e
+1995|Tina Turner|GoldenEye||pc|GoldenEye
 1996|Spice Girls|Wannabe||p
 1996|The Prodigy|Firestarter||e
 1997|Aqua|Barbie Girl||p
 1997|The Verve|Bitter Sweet Symphony||r
 1997|Daft Punk|Around the World||e
 1997|Natalie Imbruglia|Torn||p
-1997|Céline Dion|My Heart Will Go On||pc
-1997|Will Smith|Men in Black||ch
+1997|Céline Dion|My Heart Will Go On||pc|Titanic
+1997|Will Smith|Men in Black||ch|Men in Black/MIB
 1998|Cher|Believe||p
 1998|Britney Spears|...Baby One More Time||p
 1998|Stardust|Music Sounds Better with You||e
 1998|Fatboy Slim|The Rockafeller Skank||e
+1998|Aerosmith|I Don't Want to Miss a Thing||rc|Armageddon
 1999|Backstreet Boys|I Want It That Way||p
 1999|Red Hot Chili Peppers|Californication||r
 1999|Lou Bega|Mambo No. 5||p
 1999|TLC|No Scrubs||h
 1999|Blink-182|All the Small Things||r
+1999|Phil Collins|You'll Be in My Heart||pc|Tarzan
+1999|Smash Mouth|All Star||rc|Shrek
 2000|Eminem|The Real Slim Shady||h
 2000|Linkin Park|In the End||r
 2000|Daft Punk|One More Time||e
@@ -131,8 +158,8 @@
 2000|Modjo|Lady (Hear Me Tonight)||e
 2001|Kylie Minogue|Can't Get You Out of My Head||p
 2001|Gorillaz|Clint Eastwood||h
-2001|Christina Aguilera/Lil' Kim/Mya/Pink|Lady Marmalade||pc
-2002|Eminem|Lose Yourself||hc
+2001|Christina Aguilera/Lil' Kim/Mya/Pink|Lady Marmalade||pc|Moulin Rouge
+2002|Eminem|Lose Yourself||hc|8 Mile
 2002|Las Ketchup|Aserejé||p
 2002|Nelly|Hot in Herre||h
 2003|The White Stripes|Seven Nation Army||r
@@ -171,34 +198,41 @@
 2011|David Guetta|Titanium||e
 2012|PSY|Gangnam Style||p
 2012|Imagine Dragons|Radioactive||r
-2012|Adele|Skyfall||pc
+2012|Adele|Skyfall||pc|Skyfall
 2012|Macklemore & Ryan Lewis|Thrift Shop||h
 2013|Daft Punk|Get Lucky||e
 2013|Avicii|Wake Me Up||e
-2013|Pharrell Williams|Happy||pc
+2013|Pharrell Williams|Happy||pc|Moi, moche et méchant 2/Moi, moche et méchant/Despicable Me
 2013|Arctic Monkeys|Do I Wanna Know?||r
 2013|Martin Garrix|Animals||e
+2013|Idina Menzel|Let It Go||pc|La Reine des neiges/Frozen
 2014|Mark Ronson/Bruno Mars|Uptown Funk||d
 2014|Sia|Chandelier||p
 2014|Taylor Swift|Shake It Off||p
 2015|Adele|Hello||p
 2015|Major Lazer|Lean On||e
 2015|Drake|Hotline Bling||h
+2015|Sam Smith|Writing's on the Wall||pc|Spectre/007 Spectre
+2015|Wiz Khalifa/Charlie Puth|See You Again||hc|Fast & Furious 7/Fast & Furious/Fast and Furious 7
+2015|Ellie Goulding|Love Me Like You Do||pc|Cinquante nuances de Grey/50 nuances de Grey/Fifty Shades of Grey
 2016|Rag'n'Bone Man|Human||p
-2016|Justin Timberlake|Can't Stop the Feeling!||pc
+2016|Justin Timberlake|Can't Stop the Feeling!||pc|Les Trolls/Trolls
 2017|Ed Sheeran|Shape of You||p
 2017|Luis Fonsi|Despacito||p
 2017|Kendrick Lamar|HUMBLE.||h
-2018|Lady Gaga/Bradley Cooper|Shallow||pc
+2018|Lady Gaga/Bradley Cooper|Shallow||pc|A Star Is Born
 2018|Drake|God's Plan||h
 2019|Billie Eilish|Bad Guy||p
 2019|The Weeknd|Blinding Lights||p
 2019|Tones and I|Dance Monkey||p
 2020|Dua Lipa|Levitating||p
+2020|Billie Eilish|No Time to Die||pc|Mourir peut attendre/No Time to Die
 2021|Olivia Rodrigo|good 4 u||p
 2021|Ed Sheeran|Bad Habits||p
 2022|Harry Styles|As It Was||p
 2023|Miley Cyrus|Flowers||p
+2023|Dua Lipa|Dance the Night||pc|Barbie
+2023|Billie Eilish|What Was I Made For?||pc|Barbie
 2024|Sabrina Carpenter|Espresso||p
 2024|Billie Eilish|Birds of a Feather||p
 2024|ROSÉ/Bruno Mars|APT.||p
